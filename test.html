@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Sharee Wish</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        width: 350px;
+        background: url('https://images.unsplash.com/photo-1600370846086-9e42b89f2995?auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+        border-radius: 20px;
+        padding: 40px 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        text-align: center;
+        color: #fff;
+        z-index: 1;
+    }
+
+    .card h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 5px #000;
+    }
+
+    .card h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 5px #000;
+    }
+
+    .card p {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 5px #000;
+    }
+
+    .card button {
+        padding: 10px 20px;
+        border-radius: 25px;
+        border: none;
+        background: #ff6b81;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 2;
+        position: relative;
+    }
+
+    .card button:hover {
+        background: #ff4757;
+    }
+
+    /* Images Container */
+    .images-container {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        pointer-events: none;
+    }
+
+    .images-container img {
+        width: 180px; /* Bigger images */
+        border-radius: 15px;
+        transform: translateY(-30px);
+        opacity: 0;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .images-container.show img:nth-child(1) {
+        opacity: 1;
+        transform: translateY(-150px);
+        transition-delay: 0s;
+    }
+
+    .images-container.show img:nth-child(2) {
+        opacity: 1;
+        transform: translateY(-150px);
+        transition-delay: 0.2s;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+        .card { width: 90%; padding: 30px 15px; }
+        .images-container img { width: 140px; }
+    }
+
+    @media (max-width: 350px) {
+        .images-container img { width: 120px; }
+    }
+
+</style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <h1>Thanks For Sharee</h1>
+        <h2>SweetHeart 💖</h2>
+        <p>Tmk aj k onk sundor lagse sharee te. Thanks fill Up my dream.</p>
+        <button id="toggleBtn">See Surprise 🎁</button>
+
+        <div class="images-container" id="imagesContainer">
+            <img src="image/Timtim1.jpeg" alt="Image1">
+            <img src="image/timtim2.jpeg" alt="Image2">
+        </div>
+    </div>
+
+<script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const imagesContainer = document.getElementById('imagesContainer');
+    const card = document.getElementById('card');
+
+    // Toggle images when button clicked
+    toggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation(); // prevent body click
+        imagesContainer.classList.toggle('show');
+
+        // hide button when images show
+        if(imagesContainer.classList.contains('show')){
+            toggleBtn.style.display = 'none';
+        } else {
+            toggleBtn.style.display = 'inline-block';
+        }
+    });
+
+    // Click anywhere else hides images and shows button again
+    document.body.addEventListener('click', function() {
+        imagesContainer.classList.remove('show');
+        toggleBtn.style.display = 'inline-block';
+    });
+
+    // Prevent card click from hiding images
+    card.addEventListener('click', function(e){
+        e.stopPropagation();
+    });
+</script>
+
+</body>
+</html>
